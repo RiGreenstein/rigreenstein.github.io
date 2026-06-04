@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevPulse | Online Computer Consulting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #0f766e;
+        --accent-dark: #0b5d4b;
+        --accent-warm: #c2410c;
+        --line: #e2e8f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Sora", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1200px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: 88px 0 72px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.78rem;
+        color: var(--accent);
+        margin: 0 0 14px;
+      }
+
+      h1 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2.6rem, 4vw, 4rem);
+        margin: 0 0 18px;
+        line-height: 1.08;
+      }
+
+      h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        margin: 0 0 16px;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin: 0 0 10px;
+      }
+
+      .lead {
+        font-size: 1.08rem;
+        color: var(--muted);
+        line-height: 1.65;
+        margin: 0 0 26px;
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 1px solid var(--accent);
+      }
+
+      .button.primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .button.primary:hover {
+        background: var(--accent-dark);
+      }
+
+      .button.ghost {
+        color: var(--accent);
+        background: transparent;
+      }
+
+      .stat-list {
+        display: grid;
+        gap: 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.98rem;
+      }
+
+      .stat span {
+        color: var(--muted);
+      }
+
+      .stat strong {
+        font-weight: 600;
+      }
+
+      .section {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-intro {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+        max-width: 760px;
+        margin: 0 0 28px;
+      }
+
+      .section-block {
+        margin-top: 32px;
+      }
+
+      .grid-3 {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+
+      .grid-2 {
+        display: grid;
+        gap: 32px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .service {
+        border: 1px solid var(--line);
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      .service p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .detail-list {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 20px;
+      }
+
+      .detail-list div {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .detail-list dt {
+        font-weight: 600;
+      }
+
+      .detail-list dd {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .list {
+        margin: 10px 0 18px 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .list strong {
+        color: var(--ink);
+      }
+
+      .fine-print {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 12px;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font-family: "Sora", sans-serif;
+        font-size: 0.95rem;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .footer {
+        padding: 32px 0 48px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .fade-in {
+        animation: fadeUp 0.85s ease both;
+        animation-delay: var(--delay, 0s);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .detail-list div {
+          grid-template-columns: 1fr;
+        }
+
+        .cta {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fade-in {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <div class="logo">DevPulse</div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero fade-in" style="--delay: 0.05s;">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Online computer consulting</p>
+            <h1>DevPulse fixes slow, unstable computers and builds reliable remote workflows.</h1>
+            <p class="lead">
+              Student-led online consulting focused on Windows and macOS performance, security
+              hardening, and network stability for founders, students, and small teams.
+            </p>
+            <div class="cta">
+              <a class="button primary" href="#contact">Request a consult</a>
+              <a class="button ghost" href="#expertise">See expertise</a>
+            </div>
+          </div>
+          <div class="stat-list">
+            <div class="stat"><span>Response time</span><strong>Next-day response</strong></div>
+            <div class="stat"><span>Session length</span><strong>60 to 90 min remote</strong></div>
+            <div class="stat"><span>Platforms</span><strong>Windows 10/11 and macOS</strong></div>
+            <div class="stat"><span>Specialty</span><strong>Performance and stability</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section fade-in" style="--delay: 0.1s;">
+        <div class="container">
+          <h2>What DevPulse handles</h2>
+          <p class="section-intro">
+            Concrete, hands-on consulting that fixes real problems and leaves you with a stable,
+            documented system.
+          </p>
+          <div class="grid-3">
+            <div class="service">
+              <h3>Performance rescue</h3>
+              <p>Startup bloat, high CPU usage, storage cleanup, and speed tuning.</p>
+            </div>
+            <div class="service">
+              <h3>Crash and stability repair</h3>
+              <p>Blue screen triage, kernel panics, driver conflicts, and app failures.</p>
+            </div>
+            <div class="service">
+              <h3>Security and backup setup</h3>
+              <p>MFA, password manager setup, disk encryption, and automated backups.</p>
+            </div>
+            <div class="service">
+              <h3>Network and Wi-Fi tuning</h3>
+              <p>Router configuration, dead zones, DNS issues, and VPN setup.</p>
+            </div>
+            <div class="service">
+              <h3>Device migrations</h3>
+              <p>New PC or Mac setup, data transfer, and clean installs.</p>
+            </div>
+            <div class="service">
+              <h3>Workflow and cloud setup</h3>
+              <p>Shared drives, permissions, remote access, and versioned file workflows.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" class="section fade-in" style="--delay: 0.15s;">
+        <div class="container">
+          <h2>Expertise and focus</h2>
+          <p class="section-intro">
+            Specific, hands-on consulting across systems, security, and daily workflows.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h3>Systems we work on</h3>
+              <ul class="list">
+                <li>Windows 10/11 performance tuning and driver cleanup</li>
+                <li>macOS stability, storage optimization, and app conflicts</li>
+                <li>Custom PC builds, upgrades, and workstation planning</li>
+                <li>Mixed device environments for small teams</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Engagements we deliver</h3>
+              <ul class="list">
+                <li>Security hardening, MFA rollout, and recovery planning</li>
+                <li>Remote access configuration and device management</li>
+                <li>Cloud file workflows, permissions, and shared drives</li>
+                <li>Post-incident cleanup with documentation and next steps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="section fade-in" style="--delay: 0.2s;">
+        <div class="container">
+          <h2>How DevPulse works</h2>
+          <p class="section-intro">
+            Founder-led delivery with clear steps, written handoffs, and reliable follow-through.
+          </p>
+          <div class="grid-3">
+            <div class="service">
+              <h3>Intake and audit</h3>
+              <p>Short discovery call, remote diagnostics, and a scoped plan before touching systems.</p>
+            </div>
+            <div class="service">
+              <h3>Fix and optimize</h3>
+              <p>Live session for performance cleanup, security baseline, and workflow fixes.</p>
+            </div>
+            <div class="service">
+              <h3>Handoff and follow-up</h3>
+              <p>Written summary, checklist, and optional maintenance for ongoing stability.</p>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3>Engagements</h3>
+            <p class="section-intro">
+              Choose a focused fix or ongoing support depending on how critical uptime is.
+            </p>
+            <div class="grid-3">
+              <div class="service">
+                <h3>One-time tune-up</h3>
+                <p>Performance rescue, security baseline, and backups verified with a restore test.</p>
+              </div>
+              <div class="service">
+                <h3>Workspace setup</h3>
+                <p>Email, shared drives, permissions, and onboarding for a new team or client.</p>
+              </div>
+              <div class="service">
+                <h3>Ongoing care</h3>
+                <p>Monthly patching, monitoring, and rapid response for repeat issues.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section fade-in" style="--delay: 0.22s;">
+        <div class="container">
+          <h2>About DevPulse</h2>
+          <p class="section-intro">
+            DevPulse is a student-led, remote-first computer consulting studio built to deliver
+            reliable systems without the fluff.
+          </p>
+          <div class="grid-2">
+            <div>
+              <h3>Who we help</h3>
+              <ul class="list">
+                <li>Founders and early-stage teams</li>
+                <li>Students and creators who rely on a single machine</li>
+                <li>Small businesses that need consistent device performance</li>
+                <li>Remote-first teams with shared workflows</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What you get</h3>
+              <ul class="list">
+                <li>Clear action plan and written summary</li>
+                <li>Security checklist and backup strategy</li>
+                <li>Documentation for future changes</li>
+                <li>Optional follow-up support</li>
+              </ul>
+            </div>
+          </div>
+          <p class="fine-print">Remote-first with scheduled sessions and documented handoffs.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="section fade-in" style="--delay: 0.25s;">
+        <div class="container">
+          <h2>Request a consult</h2>
+          <p class="section-intro">
+            Tell us the device, operating system, and the exact issue. We will reply with a plan
+            and available times for a remote session.
+          </p>
+          <form class="contact-form">
+            <div class="form-row">
+              <div>
+                <label for="contact-name">Name</label>
+                <input id="contact-name" type="text" placeholder="Your name" />
+              </div>
+              <div>
+                <label for="contact-email">Email</label>
+                <input id="contact-email" type="email" placeholder="you@example.com" />
+              </div>
+            </div>
+            <div>
+              <label for="contact-message">How can DevPulse help?</label>
+              <textarea id="contact-message" placeholder="Tell us about the issue or project"></textarea>
+            </div>
+            <div class="cta">
+              <button class="button primary" type="button">Send request</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      DevPulse - Online computer consulting. Built for rigreenstein.github.io.
+    </footer>
+  </body>
+</html>
